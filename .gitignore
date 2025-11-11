@@ -1,0 +1,9 @@
+# Hypothesis Testing specific ignores
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pkl
+*.sqlite
+*.db
+env/
+venv/
