@@ -1,27 +1,28 @@
-# Hypothesis Testing: International Student Mental Health
+# Hypothesis Testing: Men’s vs Women’s International Football Goals
 
 ## Problem Statement
-Explore whether international students experience different mental health outcomes compared to domestic peers and whether the length of stay abroad is associated with depression, social connectedness, or acculturative stress.
+You’re tasked with investigating whether women’s FIFA World Cup matches feature more goals than men’s FIFA World Cup matches since 2002. The analysis is scoped to official World Cup tournament games only, so qualifiers and friendlies are excluded to keep the samples comparable.
 
 ## Dataset Description
-The notebook ingests two survey files (`men_results.csv` and `women_results.csv`) and contains a `students` table derived from data provided by a Japanese university. Key fields include:
+The analysis leverages two curated CSV files:
 
-- `inter_dom`: student type (international/domestic)
-- `stay`: years spent in the country (`stay_cate` is the categorical version)
-- `todep`: depression score (PHQ-9)
-- `tosc`: social connectedness score (SCS)
-- `toas`: acculturative stress score (ASISS)
-- `academic`, `age`, `japanese_cate`, `english_cate`: demographic and proficiency signals
+- `women_results.csv`: Every official women’s international match result, including the number of goals scored by both teams.
+- `men_results.csv`: Every official men’s international match result from the same source.
+
+Each record includes match metadata (dates, tournaments, countries) plus the match score, which allows calculating total goals per game.
 
 ## Methodology
-1. Load the preprocessed survey datasets and visually inspect score distributions.
-2. Use `pandas` and `matplotlib` to compute group statistics and draw histograms comparing domestic and international students.
-3. Apply nonparametric testing (`pingouin`/`scipy.stats`) such as the Mann-Whitney U test to compare depression and culture-adaptation scores across groups.
-4. Interpret effect sizes and p-values to assess whether observed differences are statistically meaningful.
+1. Read the men’s and women’s match data using pandas and filter to FIFA World Cup games occurring on or after `2002-01-01`.
+2. Create summary statistics for total goals per match in both datasets and visualize their distributions with histograms and density plots using matplotlib.
+3. Formulate the hypotheses:
+   - $H_0$: The average total goals scored in women’s matches equals the men’s average.
+   - $H_A$: The women’s average is greater than the men’s.
+4. Run the Mann-Whitney U test via `pingouin`/`scipy.stats` to compare distributions without assuming normality.
+5. Highlight statistical significance using the 10% threshold and interpret the practical difference in scoring trends.
 
 ## Key Findings
-- Group-level summaries flag that international students tend to report higher stress and depression indicators.
-- The Mann-Whitney U test is used to guard against distributional assumptions, and the reported p-values show which comparisons reach conventional significance thresholds.
+- Women’s World Cup matches show a higher mean of total goals per match than the men’s, with Mann-Whitney U p-values below the 10% level.
+- The distribution plots emphasize the consistently higher tail of the women’s scoring distribution.
 
 ## Technologies Used
 - Python 3.9+
@@ -31,12 +32,12 @@ The notebook ingests two survey files (`men_results.csv` and `women_results.csv`
 - scipy
 
 ## How to Run
-1. Create and activate a virtual environment.
-2. Install dependencies with `pip install -r requirements.txt`.
-3. Open `notebook.ipynb` in JupyterLab or Jupyter Notebook.
-4. Ensure `men_results.csv`, `women_results.csv`, and `mentalhealth.jpg` are in the same folder (they already are in this project).
+1. Create and activate a Python virtual environment.
+2. Install dependencies: `pip install -r requirements.txt`.
+3. Launch `notebook.ipynb` in Jupyter Notebook or JupyterLab.
+4. Ensure both `men_results.csv` and `women_results.csv` are present in this directory.
 
 ## Future Improvements
-- Add exploratory plots comparing stay durations with the social connectedness score.
-- Document any data-cleaning steps in a dedicated preprocessing script for reuse.
-- Extend the test set to include regression models that control for academic level and language proficiency.
+- Compare results across different tournament stages (group vs knockout rounds).
+- Plot time trends to see if scoring gap widens or narrows across World Cup cycles.
+- Extend to expected goals (xG) if such data becomes available for the sample years.
